@@ -1479,6 +1479,8 @@
 		compatible = "samsung,s5k3p9";
 		reg = <0x10>;
 
+		power-domains = <&camcc TITAN_TOP_GDSC>;
+
 		clocks = <&camcc CAM_CC_MCLK5_CLK>;
 		assigned-clocks = <&camcc CAM_CC_MCLK5_CLK>;
 		assigned-clock-rates = <19200000>;
@@ -1487,17 +1489,17 @@
 		pinctrl-0 = <&cam_mclk5_default &cam_reset1_default>;
 		pinctrl-names = "default";
 
-		vdda-supply = <&pm8008j_l7>;
-		vddd-supply = <&pm8008j_l1>;
-		vddio-supply = <&pm8450_l4>;
+		avdd-supply = <&pm8008j_l7>;
+		dvdd-supply = <&pm8008j_l1>;
+		dovdd-supply = <&pm8450_l4>;
 
 		orientation = <0>;	/* front */
-		rotation = <270>;
+		rotation = <90>;
 
 		port {
 			s5k3p9_ep: endpoint {
 				data-lanes = <1 2 3 4>;
-				link-frequencies = /bits/ 64 <563200000>;
+				link-frequencies = /bits/ 64 <272000000>;
 				remote-endpoint = <&csiphy3_ep>;
 			};
 		};
@@ -1510,9 +1512,11 @@
 		compatible = "galaxycore,gc02m1";
 		reg = <0x37>;
 
+		power-domains = <&camcc TITAN_TOP_GDSC>;
+
 		clocks = <&camcc CAM_CC_MCLK0_CLK>;
 		assigned-clocks = <&camcc CAM_CC_MCLK0_CLK>;
-		assigned-clock-rates = <24000000>;
+		assigned-clock-rates = <19200000>;
 
 		reset-gpios = <&tlmm 128 GPIO_ACTIVE_LOW>;
 		pinctrl-0 = <&cam_mclk0_default &cam_reset3_default>;
@@ -1522,7 +1526,7 @@
 		dovdd-supply = <&pm8008j_l5>;
 
 		orientation = <1>;	/* rear */
-		rotation = <90>;
+		rotation = <270>;
 
 		port {
 			gc02m1_ep: endpoint {
