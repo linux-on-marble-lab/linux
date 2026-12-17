@@ -1352,7 +1352,6 @@
 		function = "gpio";
 		drive-strength = <2>;
 		bias-disable;
-		output-high;
 	};
 
 	cam_mclk2_default: cam-mclk2-default-state {
